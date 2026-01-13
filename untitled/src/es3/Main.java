@@ -9,36 +9,16 @@
 
 package es3;
 
-import java.util.HashMap;
-import java.util.Set;
-
 public class Main {
-    private HashMap<String, Integer> PhoneDirectoryMap = new HashMap<>();
-
     public static void main(String[] args) {
+        PhoneDirectory dir = new PhoneDirectory();
+        dir.addNumber("Elisa", 12345);
+        dir.addNumber("Pietro", 67890);
 
-    }
-
-    public void addNumber(String name, Integer phoneNumber) {
-        PhoneDirectoryMap.put(name, phoneNumber);
-    }
-
-    public void removeNumber(String name) {
-        PhoneDirectoryMap.remove(name);
-    }
-
-    public void findName(Integer num) {
-        Set<String> nomi = PhoneDirectoryMap.keySet();
-        for (String nome : nomi) {
-            if (num.equals(PhoneDirectoryMap.get(nome))) {
-                System.out.println(nome);
-            }
-        }
-    }
-
-    public void findNumber(String nome) {
-
-        System.out.println(PhoneDirectoryMap.get(nome));
-
+        dir.printDirectory();
+        System.out.println("Il numero di Elisa è: " + dir.findNumber("Elisa"));
+        System.out.println("Di chi è il numero 67890? " + dir.findName(67890));
     }
 }
+
+
