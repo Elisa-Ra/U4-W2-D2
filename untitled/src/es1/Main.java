@@ -30,6 +30,8 @@ public class Main {
             // con l'if controllo se l'elemento è già presente e nel caso lo aggiungo al set duplicate.
             if (!distinte.add(word)) {
                 duplicate.add(word);
+            } else {
+                System.out.println("Parola aggiunte!");
             }
         }
         System.out.println("Le parole duplicate sono: " + duplicate);
